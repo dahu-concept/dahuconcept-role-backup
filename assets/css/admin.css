@@ -3,7 +3,7 @@
  * SHARED ADMIN TOKENS
  * ------------------------------------------------------------------------
  *
- * This block is identical in every Ubac plugin, deliberately. The plugins
+ * This block is identical in every Dahu plugin, deliberately. The plugins
  * are independent — each has to work with none of the others installed — so
  * they cannot share a stylesheet, and the only way for their screens to
  * look like one family is for each to declare the same tokens under the

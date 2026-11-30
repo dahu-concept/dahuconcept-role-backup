@@ -7,28 +7,28 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2026-11-09 07:28+0000\n"
+"PO-Revision-Date: 2026-11-30 09:53+0000\n"
 "X-Domain: dahuconcept-role-backup\n"
 
 #. translators: 1: number of snapshots on disk; 2: daily retention limit; 3: on-change retention limit. */
-#: includes/admin.php:299
+#: includes/admin.php:325
 msgid "%1$d (limit: %2$d daily + %3$d on change)"
 msgstr ""
 
 #. translators: 1: snapshot file name; 2: number of roles it holds. */
-#: includes/admin.php:314
+#: includes/admin.php:340
 msgid "%1$s (%2$d role)"
 msgid_plural "%1$s (%2$d roles)"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: human-readable age, for example "3 days"; 2: snapshot file name. */
-#: includes/admin.php:278
+#: includes/admin.php:304
 msgid "%1$s ago (%2$s)"
 msgstr ""
 
 #. translators: %s: how many older snapshots are not shown. */
-#: includes/admin.php:445
+#: includes/admin.php:471
 msgid "%s older snapshot is not shown."
 msgid_plural "%s older snapshots are not shown."
 msgstr[0] ""
@@ -39,19 +39,19 @@ msgstr[1] ""
 msgid "%s to take one now."
 msgstr ""
 
-#: includes/admin.php:547
+#: includes/admin.php:573
 msgid "(kept in additive mode, DELETED in full mode)"
 msgstr ""
 
-#: includes/admin.php:128
+#: includes/admin.php:135
 msgid "(no role to restore)"
 msgstr ""
 
-#: includes/cli.php:120 includes/cli.php:184
+#: includes/cli.php:120 includes/cli.php:190
 msgid "(none)"
 msgstr ""
 
-#: dahuconcept-role-backup.php:180 includes/admin.php:223
+#: dahuconcept-role-backup.php:180 includes/admin.php:245
 msgid "A copy of every role, taken before anything can lose one."
 msgstr ""
 
@@ -64,19 +64,19 @@ msgid "A snapshot is kept daily, and again whenever the roles change."
 msgstr ""
 
 #. translators: %s: comma-separated role slugs, or the "(none)" placeholder. */
-#: includes/cli.php:196
+#: includes/cli.php:202
 msgid "Additive mode. Roles to recreate: %s"
 msgstr ""
 
-#: includes/admin.php:194
+#: includes/admin.php:216
 msgid "Additive restore done. Roles restored:"
 msgstr ""
 
-#: includes/admin.php:477
+#: includes/admin.php:503
 msgid "Back"
 msgstr ""
 
-#: includes/admin.php:488
+#: includes/admin.php:514
 msgid "Back to the list"
 msgstr ""
 
@@ -88,7 +88,7 @@ msgstr ""
 msgid "By Hugo Vial-Jaime — Dahu-Concept"
 msgstr ""
 
-#: includes/admin.php:382
+#: includes/admin.php:408
 msgid "Change"
 msgstr ""
 
@@ -96,7 +96,7 @@ msgstr ""
 msgid "Check it is running"
 msgstr ""
 
-#: includes/admin.php:423
+#: includes/admin.php:449
 msgid "Compare / restore"
 msgstr ""
 
@@ -105,21 +105,21 @@ msgid "Could not write "
 msgstr ""
 
 #. translators: 1: date the snapshot was created; 2: number of roles held by the snapshot. */
-#: includes/admin.php:507
+#: includes/admin.php:533
 msgid "Created on %1$s — %2$d role"
 msgid_plural "Created on %1$s — %2$d roles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin.php:381
+#: includes/admin.php:407
 msgid "Daily"
 msgstr ""
 
-#: includes/admin.php:373
+#: includes/admin.php:399
 msgid "Date"
 msgstr ""
 
-#: includes/admin.php:339
+#: includes/admin.php:365
 msgid "Directory"
 msgstr ""
 
@@ -128,7 +128,7 @@ msgid "Done"
 msgstr ""
 
 #. translators: %s: empty, or a colon followed by the comma-separated roles that would be deleted. */
-#: includes/admin.php:604
+#: includes/admin.php:630
 msgid "Every role created since will be permanently deleted%s."
 msgstr ""
 
@@ -137,36 +137,36 @@ msgid "Every write to the roles option is read against the database before it la
 msgstr ""
 
 #. translators: %s: comma-separated role slugs, or the "(none)" placeholder. */
-#: includes/cli.php:189
+#: includes/cli.php:195
 msgid "FULL mode. Roles that will be DELETED: %s"
 msgstr ""
 
-#: includes/admin.php:202
+#: includes/admin.php:224
 msgid "Failure:"
 msgstr ""
 
 #. translators: %s: comma-separated slugs of the roles that could not be recreated. */
-#: includes/cli.php:215
+#: includes/cli.php:221
 msgid "Failures: %s"
 msgstr ""
 
-#: includes/admin.php:376
+#: includes/admin.php:402
 msgid "File"
 msgstr ""
 
-#: includes/admin.php:599
+#: includes/admin.php:625
 msgid "Full replacement"
 msgstr ""
 
-#: includes/admin.php:585
+#: includes/admin.php:611
 msgid "Full replacement of the roles. This action cannot be undone without a restore. Confirm?"
 msgstr ""
 
-#: includes/admin.php:193
+#: includes/admin.php:215
 msgid "Full restore done. Roles restored:"
 msgstr ""
 
-#: includes/admin.php:608
+#: includes/admin.php:634
 msgid "I understand and I confirm."
 msgstr ""
 
@@ -190,19 +190,19 @@ msgstr ""
 msgid "It watches"
 msgstr ""
 
-#: includes/admin.php:435
+#: includes/admin.php:461
 msgid "Kept whatever the retention limit says: it is the most complete snapshot, and the one a restore should usually start from."
 msgstr ""
 
-#: includes/admin.php:374
+#: includes/admin.php:400
 msgid "Kind"
 msgstr ""
 
-#: includes/admin.php:272
+#: includes/admin.php:298
 msgid "Last snapshot"
 msgstr ""
 
-#: includes/admin.php:383
+#: includes/admin.php:409
 msgid "Manual"
 msgstr ""
 
@@ -210,7 +210,7 @@ msgstr ""
 msgid "Next"
 msgstr ""
 
-#: includes/admin.php:287
+#: includes/admin.php:313
 msgid "Next daily snapshot"
 msgstr ""
 
@@ -219,15 +219,15 @@ msgstr ""
 msgid "No change since %s: nothing to write."
 msgstr ""
 
-#: includes/restore.php:96
+#: includes/restore.php:239
 msgid "No role missing: nothing to restore."
 msgstr ""
 
-#: includes/admin.php:182
+#: includes/admin.php:204
 msgid "No snapshot created: the roles are identical to the last one recorded."
 msgstr ""
 
-#: includes/admin.php:355
+#: includes/admin.php:381
 msgid "No snapshot yet; the first one appears here as soon as you take one."
 msgstr ""
 
@@ -235,7 +235,7 @@ msgstr ""
 msgid "No snapshot."
 msgstr ""
 
-#: includes/cli.php:208
+#: includes/cli.php:214
 msgid "Nothing to restore."
 msgstr ""
 
@@ -243,7 +243,7 @@ msgstr ""
 msgid "Open the snapshots page"
 msgstr ""
 
-#: includes/admin.php:600
+#: includes/admin.php:626
 msgid "Overwrites the whole set of roles with this snapshot."
 msgstr ""
 
@@ -255,31 +255,51 @@ msgstr ""
 msgid "Put back only what went missing, or everything, from the screen."
 msgstr ""
 
+#. translators: %s: snapshot file name. */
+#: includes/restore.php:139
+msgid "Refused: %s has no administrator role, and replacing every role with it would leave nobody able to open an admin screen. Restore in additive mode instead, or pick another snapshot."
+msgstr ""
+
+#. translators: %s: snapshot file name. */
+#: includes/restore.php:161
+msgid "Refused: in %s the administrator role cannot manage options, and replacing every role with it would leave nobody able to open an admin screen. Additive mode will not repair this either, since it leaves an existing role alone: pick a snapshot taken before the capability was lost."
+msgstr ""
+
+#. translators: %s: snapshot file name. */
+#: includes/restore.php:150
+msgid "Refused: no account holds a role that %s keeps and that can manage options. A full replacement deletes every role the snapshot does not carry, so this one would leave nobody able to open an admin screen. Give an account a role the snapshot keeps first, or pick another snapshot."
+msgstr ""
+
+#. translators: %s: the directory snapshots are written to. */
+#: includes/restore.php:201
+msgid "Refused: the current roles could not be saved to %s, so a full replacement would not be reversible. Make that directory writable and try again."
+msgstr ""
+
 #: includes/snapshot.php:157
 msgid "Refusing to write an empty or invalid snapshot."
 msgstr ""
 
-#: includes/cli.php:192
+#: includes/cli.php:198
 msgid "Replace every role with the snapshot?"
 msgstr ""
 
-#: includes/admin.php:610
+#: includes/admin.php:636
 msgid "Replace in full"
 msgstr ""
 
-#: includes/admin.php:576
+#: includes/admin.php:602
 msgid "Restore the missing roles (additive)"
 msgstr ""
 
-#: dahuconcept-role-backup.php:179 includes/admin.php:25 includes/admin.php:26 includes/admin.php:222
+#: dahuconcept-role-backup.php:179 includes/admin.php:25 includes/admin.php:26 includes/admin.php:244
 msgid "Role snapshots"
 msgstr ""
 
-#: includes/admin.php:375
+#: includes/admin.php:401
 msgid "Roles"
 msgstr ""
 
-#: includes/admin.php:552
+#: includes/admin.php:578
 msgid "Roles already present"
 msgstr ""
 
@@ -288,7 +308,7 @@ msgstr ""
 msgid "Roles common to both: %s"
 msgstr ""
 
-#: includes/admin.php:263
+#: includes/admin.php:289
 msgid "Roles currently in the database"
 msgstr ""
 
@@ -302,20 +322,20 @@ msgstr ""
 msgid "Roles missing from the snapshot: %s"
 msgstr ""
 
-#: includes/admin.php:544
+#: includes/admin.php:570
 msgid "Roles missing from this snapshot"
 msgstr ""
 
 #. translators: %s: comma-separated slugs of the roles that were recreated. */
-#: includes/cli.php:222
+#: includes/cli.php:228
 msgid "Roles restored: %s"
 msgstr ""
 
-#: includes/admin.php:536
+#: includes/admin.php:562
 msgid "Roles to recreate (additive mode)"
 msgstr ""
 
-#: includes/admin.php:450
+#: includes/admin.php:476
 msgid "Show every snapshot"
 msgstr ""
 
@@ -323,11 +343,11 @@ msgstr ""
 msgid "Skip"
 msgstr ""
 
-#: includes/admin.php:492
+#: includes/admin.php:518
 msgid "Snapshot"
 msgstr ""
 
-#: includes/admin.php:174
+#: includes/admin.php:196
 msgid "Snapshot created:"
 msgstr ""
 
@@ -346,7 +366,7 @@ msgstr ""
 msgid "Snapshot not found: "
 msgstr ""
 
-#: includes/admin.php:309
+#: includes/admin.php:335
 msgid "Snapshot protected from pruning"
 msgstr ""
 
@@ -354,19 +374,19 @@ msgstr ""
 msgid "Snapshot unreadable or corrupted: "
 msgstr ""
 
-#: dahuconcept-role-backup.php:113 includes/admin.php:352
+#: dahuconcept-role-backup.php:113 includes/admin.php:378
 msgid "Snapshots"
 msgstr ""
 
-#: includes/admin.php:295
+#: includes/admin.php:321
 msgid "Snapshots kept"
 msgstr ""
 
-#: includes/admin.php:253
+#: includes/admin.php:279
 msgid "Status"
 msgstr ""
 
-#: includes/admin.php:349
+#: includes/admin.php:375
 msgid "Take a snapshot now"
 msgstr ""
 
@@ -392,7 +412,7 @@ msgstr ""
 msgid "This snapshot comes from ANOTHER installation and cannot be restored here. Snapshot: prefix \"%1$s\", option \"%2$s\". This installation: prefix \"%3$s\", option \"%4$s\"."
 msgstr ""
 
-#: includes/admin.php:521
+#: includes/admin.php:547
 msgid "This snapshot was triggered by the disappearance of:"
 msgstr ""
 
@@ -401,15 +421,15 @@ msgstr ""
 msgid "Version %s"
 msgstr ""
 
-#: includes/admin.php:531
+#: includes/admin.php:557
 msgid "What the restore would change"
 msgstr ""
 
-#: includes/admin.php:332
+#: includes/admin.php:358
 msgid "Why it was taken"
 msgstr ""
 
-#: includes/admin.php:85 includes/admin.php:113 includes/admin.php:217
+#: includes/admin.php:85 includes/admin.php:113 includes/admin.php:239
 msgid "You are not allowed to access this page."
 msgstr ""
 
@@ -425,15 +445,15 @@ msgstr ""
 msgid "no role snapshot has been recorded yet."
 msgstr ""
 
-#: includes/admin.php:274 includes/admin.php:546
+#: includes/admin.php:300 includes/admin.php:572
 msgid "none"
 msgstr ""
 
-#: includes/admin.php:538
+#: includes/admin.php:564
 msgid "none — nothing to restore"
 msgstr ""
 
-#: includes/admin.php:290
+#: includes/admin.php:316
 msgid "not scheduled"
 msgstr ""
 
@@ -441,7 +461,7 @@ msgstr ""
 msgid "of"
 msgstr ""
 
-#: includes/admin.php:512
+#: includes/admin.php:538
 msgid "origin:"
 msgstr ""
 
@@ -450,7 +470,7 @@ msgstr ""
 msgid "the last role snapshot is %s old. Roles are therefore no longer protected."
 msgstr ""
 
-#: includes/admin.php:266
+#: includes/admin.php:292
 msgid "the roles option could not be read"
 msgstr ""
 

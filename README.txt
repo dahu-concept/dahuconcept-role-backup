@@ -4,7 +4,7 @@ Tags: roles, capabilities, backup, restore, recovery
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.3.3
+Stable tag: 2.4.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -102,6 +102,11 @@ roles option is actually written, which on a normal site is rare.
 
 == Changelog ==
 
+= 2.4.0 =
+* Added: a full replacement is now refused when it would leave nobody able to open an admin screen. A snapshot with no administrator role, or an administrator that cannot manage options, or one that keeps no role any account still holds, is turned down with a message saying which of the three it is. Replacing every role is the one action this plugin could not rescue anyone from, and the confirmation box did not say so.
+* Added: a full replacement is also refused when the copy of the current roles could not be written, since without it the replacement would not be reversible.
+* Fixed: on the command line, `--no-full` and `--full=false` switched the restore to a full replacement instead of away from it.
+
 = 2.3.3 =
 * Changed: the compiled French catalogue now travels in the package. It was left out on the grounds that the directory serves language packs, which is true only for a copy installed from the directory and only once translations have been imported: a copy installed by hand showed English with a catalogue that was fully translated.
 * Changed: the French readme moves under docs/, so the directory's checker no longer reports an unexpected markdown file at the plugin root.
@@ -144,6 +149,9 @@ roles option is actually written, which on a normal site is rare.
 * Own screen under Tools, instead of a tab in another plugin's settings.
 
 == Upgrade Notice ==
+
+= 2.4.0 =
+A full replacement that would lock every administrator out is now refused rather than carried out. Nothing else changes, and the additive restore is untouched.
 
 = 2.3.3 =
 French now works on a copy installed by hand: the compiled catalogue travels in the package. The French readme moves under docs/.
