@@ -6,28 +6,28 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Language: fr_FR\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"PO-Revision-Date: 2026-11-11 09:28+0000\n"
+"PO-Revision-Date: 2026-11-30 09:57+0000\n"
 "X-Generator: dahuconcept i18n-build\n"
 
 #. translators: 1: number of snapshots on disk; 2: daily retention limit; 3: on-change retention limit. */
-#: includes/admin.php:299
+#: includes/admin.php:325
 msgid "%1$d (limit: %2$d daily + %3$d on change)"
 msgstr "%1$d (limite : %2$d quotidiens + %3$d sur changement)"
 
 #. translators: 1: snapshot file name; 2: number of roles it holds. */
-#: includes/admin.php:314
+#: includes/admin.php:340
 msgid "%1$s (%2$d role)"
 msgid_plural "%1$s (%2$d roles)"
 msgstr[0] "%1$s (%2$d rôle)"
 msgstr[1] "%1$s (%2$d rôles)"
 
 #. translators: 1: human-readable age, for example "3 days"; 2: snapshot file name. */
-#: includes/admin.php:278
+#: includes/admin.php:304
 msgid "%1$s ago (%2$s)"
 msgstr "il y a %1$s (%2$s)"
 
 #. translators: %s: how many older snapshots are not shown. */
-#: includes/admin.php:445
+#: includes/admin.php:471
 msgid "%s older snapshot is not shown."
 msgid_plural "%s older snapshots are not shown."
 msgstr[0] "%s instantané plus ancien n’est pas affiché."
@@ -38,19 +38,19 @@ msgstr[1] "%s instantanés plus anciens ne sont pas affichés."
 msgid "%s to take one now."
 msgstr "%s pour en prendre un maintenant."
 
-#: includes/admin.php:547
+#: includes/admin.php:573
 msgid "(kept in additive mode, DELETED in full mode)"
 msgstr "(conservés en mode additif, SUPPRIMÉS en mode complet)"
 
-#: includes/admin.php:128
+#: includes/admin.php:135
 msgid "(no role to restore)"
 msgstr "(aucun rôle à restaurer)"
 
-#: includes/cli.php:120 includes/cli.php:184
+#: includes/cli.php:120 includes/cli.php:190
 msgid "(none)"
 msgstr "(aucun)"
 
-#: dahuconcept-role-backup.php:180 includes/admin.php:223
+#: dahuconcept-role-backup.php:180 includes/admin.php:245
 msgid "A copy of every role, taken before anything can lose one."
 msgstr "Une copie de chaque rôle, prise avant que quoi que ce soit puisse en perdre un."
 
@@ -63,19 +63,19 @@ msgid "A snapshot is kept daily, and again whenever the roles change."
 msgstr "Un instantané par jour, et un autre dès que les rôles changent."
 
 #. translators: %s: comma-separated role slugs, or the "(none)" placeholder. */
-#: includes/cli.php:196
+#: includes/cli.php:202
 msgid "Additive mode. Roles to recreate: %s"
 msgstr "Mode additif. Rôles à recréer : %s"
 
-#: includes/admin.php:194
+#: includes/admin.php:216
 msgid "Additive restore done. Roles restored:"
 msgstr "Restauration additive effectuée. Rôles restaurés :"
 
-#: includes/admin.php:477
+#: includes/admin.php:503
 msgid "Back"
 msgstr "Retour"
 
-#: includes/admin.php:488
+#: includes/admin.php:514
 msgid "Back to the list"
 msgstr "Retour à la liste"
 
@@ -87,7 +87,7 @@ msgstr "Avant de modifier des rôles à la main, ou d’installer quelque chose 
 msgid "By Hugo Vial-Jaime — Dahu-Concept"
 msgstr "Par Hugo Vial-Jaime — Dahu-Concept"
 
-#: includes/admin.php:382
+#: includes/admin.php:408
 msgid "Change"
 msgstr "Changement"
 
@@ -95,7 +95,7 @@ msgstr "Changement"
 msgid "Check it is running"
 msgstr "Vérifiez que ça tourne"
 
-#: includes/admin.php:423
+#: includes/admin.php:449
 msgid "Compare / restore"
 msgstr "Comparer / restaurer"
 
@@ -104,21 +104,21 @@ msgid "Could not write "
 msgstr "Impossible d’écrire "
 
 #. translators: 1: date the snapshot was created; 2: number of roles held by the snapshot. */
-#: includes/admin.php:507
+#: includes/admin.php:533
 msgid "Created on %1$s — %2$d role"
 msgid_plural "Created on %1$s — %2$d roles"
 msgstr[0] "Créé le %1$s — %2$d rôle"
 msgstr[1] "Créé le %1$s — %2$d rôles"
 
-#: includes/admin.php:381
+#: includes/admin.php:407
 msgid "Daily"
 msgstr "Quotidien"
 
-#: includes/admin.php:373
+#: includes/admin.php:399
 msgid "Date"
 msgstr "Date"
 
-#: includes/admin.php:339
+#: includes/admin.php:365
 msgid "Directory"
 msgstr "Répertoire"
 
@@ -127,7 +127,7 @@ msgid "Done"
 msgstr "Terminé"
 
 #. translators: %s: empty, or a colon followed by the comma-separated roles that would be deleted. */
-#: includes/admin.php:604
+#: includes/admin.php:630
 msgid "Every role created since will be permanently deleted%s."
 msgstr "Tout rôle créé depuis sera définitivement supprimé%s."
 
@@ -136,36 +136,36 @@ msgid "Every write to the roles option is read against the database before it la
 msgstr "Chaque écriture des rôles est comparée à la base avant d’atterrir."
 
 #. translators: %s: comma-separated role slugs, or the "(none)" placeholder. */
-#: includes/cli.php:189
+#: includes/cli.php:195
 msgid "FULL mode. Roles that will be DELETED: %s"
 msgstr "Mode COMPLET. Rôles qui seront SUPPRIMÉS : %s"
 
-#: includes/admin.php:202
+#: includes/admin.php:224
 msgid "Failure:"
 msgstr "Échec :"
 
 #. translators: %s: comma-separated slugs of the roles that could not be recreated. */
-#: includes/cli.php:215
+#: includes/cli.php:221
 msgid "Failures: %s"
 msgstr "Échecs : %s"
 
-#: includes/admin.php:376
+#: includes/admin.php:402
 msgid "File"
 msgstr "Fichier"
 
-#: includes/admin.php:599
+#: includes/admin.php:625
 msgid "Full replacement"
 msgstr "Remplacement intégral"
 
-#: includes/admin.php:585
+#: includes/admin.php:611
 msgid "Full replacement of the roles. This action cannot be undone without a restore. Confirm?"
 msgstr "Remplacement intégral des rôles. Cette action est irréversible sans une restauration. Confirmer ?"
 
-#: includes/admin.php:193
+#: includes/admin.php:215
 msgid "Full restore done. Roles restored:"
 msgstr "Restauration intégrale effectuée. Rôles restaurés :"
 
-#: includes/admin.php:608
+#: includes/admin.php:634
 msgid "I understand and I confirm."
 msgstr "Je comprends et je confirme."
 
@@ -189,19 +189,19 @@ msgstr "Elle restaure"
 msgid "It watches"
 msgstr "Elle surveille"
 
-#: includes/admin.php:435
+#: includes/admin.php:461
 msgid "Kept whatever the retention limit says: it is the most complete snapshot, and the one a restore should usually start from."
 msgstr "Conservé quelle que soit la limite de rétention : c’est l’instantané le plus complet, et celui par lequel une restauration devrait normalement commencer."
 
-#: includes/admin.php:374
+#: includes/admin.php:400
 msgid "Kind"
 msgstr "Type"
 
-#: includes/admin.php:272
+#: includes/admin.php:298
 msgid "Last snapshot"
 msgstr "Dernier instantané"
 
-#: includes/admin.php:383
+#: includes/admin.php:409
 msgid "Manual"
 msgstr "Manuel"
 
@@ -209,7 +209,7 @@ msgstr "Manuel"
 msgid "Next"
 msgstr "Suivant"
 
-#: includes/admin.php:287
+#: includes/admin.php:313
 msgid "Next daily snapshot"
 msgstr "Prochain instantané quotidien"
 
@@ -218,15 +218,15 @@ msgstr "Prochain instantané quotidien"
 msgid "No change since %s: nothing to write."
 msgstr "Aucun changement depuis %s : rien à écrire."
 
-#: includes/restore.php:96
+#: includes/restore.php:239
 msgid "No role missing: nothing to restore."
 msgstr "Aucun rôle manquant : rien à restaurer."
 
-#: includes/admin.php:182
+#: includes/admin.php:204
 msgid "No snapshot created: the roles are identical to the last one recorded."
 msgstr "Aucun instantané créé : les rôles sont identiques au dernier enregistré."
 
-#: includes/admin.php:355
+#: includes/admin.php:381
 msgid "No snapshot yet; the first one appears here as soon as you take one."
 msgstr "Aucun instantané pour l'instant ; le premier apparaît ici dès que vous en prenez un."
 
@@ -234,7 +234,7 @@ msgstr "Aucun instantané pour l'instant ; le premier apparaît ici dès que vou
 msgid "No snapshot."
 msgstr "Aucun instantané."
 
-#: includes/cli.php:208
+#: includes/cli.php:214
 msgid "Nothing to restore."
 msgstr "Rien à restaurer."
 
@@ -242,7 +242,7 @@ msgstr "Rien à restaurer."
 msgid "Open the snapshots page"
 msgstr "Ouvrir la page des instantanés"
 
-#: includes/admin.php:600
+#: includes/admin.php:626
 msgid "Overwrites the whole set of roles with this snapshot."
 msgstr "Remplace l’ensemble des rôles par cet instantané."
 
@@ -254,31 +254,51 @@ msgstr "Site de l’extension"
 msgid "Put back only what went missing, or everything, from the screen."
 msgstr "Remettre seulement ce qui manque, ou tout, depuis l’écran."
 
+#. translators: %s: snapshot file name. */
+#: includes/restore.php:139
+msgid "Refused: %s has no administrator role, and replacing every role with it would leave nobody able to open an admin screen. Restore in additive mode instead, or pick another snapshot."
+msgstr "Refusé : %s n’a pas de rôle administrateur, et remplacer tous les rôles par les siens ne laisserait plus personne capable d’ouvrir un écran d’administration. Restaurez plutôt en mode additif, ou choisissez un autre instantané."
+
+#. translators: %s: snapshot file name. */
+#: includes/restore.php:161
+msgid "Refused: in %s the administrator role cannot manage options, and replacing every role with it would leave nobody able to open an admin screen. Additive mode will not repair this either, since it leaves an existing role alone: pick a snapshot taken before the capability was lost."
+msgstr "Refusé : dans %s, le rôle administrateur ne peut pas gérer les options, et remplacer tous les rôles par les siens ne laisserait plus personne capable d’ouvrir un écran d’administration. Le mode additif n’y changerait rien non plus, puisqu’il laisse intact un rôle déjà présent : choisissez un instantané pris avant la perte de cette capacité."
+
+#. translators: %s: snapshot file name. */
+#: includes/restore.php:150
+msgid "Refused: no account holds a role that %s keeps and that can manage options. A full replacement deletes every role the snapshot does not carry, so this one would leave nobody able to open an admin screen. Give an account a role the snapshot keeps first, or pick another snapshot."
+msgstr "Refusé : aucun compte ne porte un rôle que %s conserve et qui peut gérer les options. Un remplacement complet supprime tout rôle absent de l’instantané, donc celui-ci ne laisserait plus personne capable d’ouvrir un écran d’administration. Donnez d’abord à un compte un rôle que l’instantané conserve, ou choisissez un autre instantané."
+
+#. translators: %s: the directory snapshots are written to. */
+#: includes/restore.php:201
+msgid "Refused: the current roles could not be saved to %s, so a full replacement would not be reversible. Make that directory writable and try again."
+msgstr "Refusé : les rôles actuels n’ont pas pu être enregistrés dans %s, donc un remplacement complet ne serait pas réversible. Rendez ce dossier accessible en écriture et réessayez."
+
 #: includes/snapshot.php:157
 msgid "Refusing to write an empty or invalid snapshot."
 msgstr "Refus d’écrire un instantané vide ou invalide."
 
-#: includes/cli.php:192
+#: includes/cli.php:198
 msgid "Replace every role with the snapshot?"
 msgstr "Remplacer tous les rôles par l’instantané ?"
 
-#: includes/admin.php:610
+#: includes/admin.php:636
 msgid "Replace in full"
 msgstr "Remplacer intégralement"
 
-#: includes/admin.php:576
+#: includes/admin.php:602
 msgid "Restore the missing roles (additive)"
 msgstr "Restaurer les rôles manquants (additif)"
 
-#: dahuconcept-role-backup.php:179 includes/admin.php:25 includes/admin.php:26 includes/admin.php:222
+#: dahuconcept-role-backup.php:179 includes/admin.php:25 includes/admin.php:26 includes/admin.php:244
 msgid "Role snapshots"
 msgstr "Instantanés des rôles"
 
-#: includes/admin.php:375
+#: includes/admin.php:401
 msgid "Roles"
 msgstr "Rôles"
 
-#: includes/admin.php:552
+#: includes/admin.php:578
 msgid "Roles already present"
 msgstr "Rôles déjà présents"
 
@@ -287,7 +307,7 @@ msgstr "Rôles déjà présents"
 msgid "Roles common to both: %s"
 msgstr "Rôles communs aux deux : %s"
 
-#: includes/admin.php:263
+#: includes/admin.php:289
 msgid "Roles currently in the database"
 msgstr "Rôles actuellement en base"
 
@@ -301,20 +321,20 @@ msgstr "Rôles manquants (seraient recréés) : %s"
 msgid "Roles missing from the snapshot: %s"
 msgstr "Rôles absents de l’instantané : %s"
 
-#: includes/admin.php:544
+#: includes/admin.php:570
 msgid "Roles missing from this snapshot"
 msgstr "Rôles absents de cet instantané"
 
 #. translators: %s: comma-separated slugs of the roles that were recreated. */
-#: includes/cli.php:222
+#: includes/cli.php:228
 msgid "Roles restored: %s"
 msgstr "Rôles restaurés : %s"
 
-#: includes/admin.php:536
+#: includes/admin.php:562
 msgid "Roles to recreate (additive mode)"
 msgstr "Rôles à recréer (mode additif)"
 
-#: includes/admin.php:450
+#: includes/admin.php:476
 msgid "Show every snapshot"
 msgstr "Afficher tous les instantanés"
 
@@ -322,11 +342,11 @@ msgstr "Afficher tous les instantanés"
 msgid "Skip"
 msgstr "Passer"
 
-#: includes/admin.php:492
+#: includes/admin.php:518
 msgid "Snapshot"
 msgstr "Instantané"
 
-#: includes/admin.php:174
+#: includes/admin.php:196
 msgid "Snapshot created:"
 msgstr "Instantané créé :"
 
@@ -345,7 +365,7 @@ msgstr "Répertoire des instantanés absent ou non inscriptible : "
 msgid "Snapshot not found: "
 msgstr "Instantané introuvable : "
 
-#: includes/admin.php:309
+#: includes/admin.php:335
 msgid "Snapshot protected from pruning"
 msgstr "Instantané protégé de la purge"
 
@@ -353,19 +373,19 @@ msgstr "Instantané protégé de la purge"
 msgid "Snapshot unreadable or corrupted: "
 msgstr "Instantané illisible ou corrompu : "
 
-#: dahuconcept-role-backup.php:113 includes/admin.php:352
+#: dahuconcept-role-backup.php:113 includes/admin.php:378
 msgid "Snapshots"
 msgstr "Instantanés"
 
-#: includes/admin.php:295
+#: includes/admin.php:321
 msgid "Snapshots kept"
 msgstr "Instantanés conservés"
 
-#: includes/admin.php:253
+#: includes/admin.php:279
 msgid "Status"
 msgstr "État"
 
-#: includes/admin.php:349
+#: includes/admin.php:375
 msgid "Take a snapshot now"
 msgstr "Prendre un instantané maintenant"
 
@@ -391,7 +411,7 @@ msgstr "Le dernier instantané, la prochaine passe quotidienne et les rôles con
 msgid "This snapshot comes from ANOTHER installation and cannot be restored here. Snapshot: prefix \"%1$s\", option \"%2$s\". This installation: prefix \"%3$s\", option \"%4$s\"."
 msgstr "Cet instantané vient d’une AUTRE installation et ne peut pas être restauré ici. Instantané : préfixe « %1$s », option « %2$s ». Cette installation : préfixe « %3$s », option « %4$s »."
 
-#: includes/admin.php:521
+#: includes/admin.php:547
 msgid "This snapshot was triggered by the disappearance of:"
 msgstr "Cet instantané a été déclenché par la disparition de :"
 
@@ -400,15 +420,15 @@ msgstr "Cet instantané a été déclenché par la disparition de :"
 msgid "Version %s"
 msgstr "Version %s"
 
-#: includes/admin.php:531
+#: includes/admin.php:557
 msgid "What the restore would change"
 msgstr "Ce que la restauration changerait"
 
-#: includes/admin.php:332
+#: includes/admin.php:358
 msgid "Why it was taken"
 msgstr "Pourquoi il a été pris"
 
-#: includes/admin.php:85 includes/admin.php:113 includes/admin.php:217
+#: includes/admin.php:85 includes/admin.php:113 includes/admin.php:239
 msgid "You are not allowed to access this page."
 msgstr "Vous n’avez pas l’autorisation d’accéder à cette page."
 
@@ -424,15 +444,15 @@ msgstr "identique au dernier instantané"
 msgid "no role snapshot has been recorded yet."
 msgstr "aucun instantané des rôles n’a encore été enregistré."
 
-#: includes/admin.php:274 includes/admin.php:546
+#: includes/admin.php:300 includes/admin.php:572
 msgid "none"
 msgstr "aucun"
 
-#: includes/admin.php:538
+#: includes/admin.php:564
 msgid "none — nothing to restore"
 msgstr "aucun — rien à restaurer"
 
-#: includes/admin.php:290
+#: includes/admin.php:316
 msgid "not scheduled"
 msgstr "non planifié"
 
@@ -440,7 +460,7 @@ msgstr "non planifié"
 msgid "of"
 msgstr "sur"
 
-#: includes/admin.php:512
+#: includes/admin.php:538
 msgid "origin:"
 msgstr "origine :"
 
@@ -449,7 +469,7 @@ msgstr "origine :"
 msgid "the last role snapshot is %s old. Roles are therefore no longer protected."
 msgstr "le dernier instantané des rôles date de %s. Les rôles ne sont donc plus protégés."
 
-#: includes/admin.php:266
+#: includes/admin.php:292
 msgid "the roles option could not be read"
 msgstr "l'option des rôles n'a pas pu être lue"
 

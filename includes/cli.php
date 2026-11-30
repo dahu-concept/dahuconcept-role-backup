@@ -165,7 +165,22 @@ if ( defined( 'WP_CLI' ) && WP_CLI ) {
          */
         public function restore( $args, $assoc_args ) {
             $file = $args[0];
-            $full = isset( $assoc_args['full'] );
+            /*
+             * `isset()` was true for `--no-full` as well: WP-CLI passes that
+             * as the value false, and the key is set either way, so asking
+             * NOT to replace everything switched the whole option on.
+             *
+             * Casting is not enough either. `--no-full` does give the boolean
+             * false, but `--full=false` and `--full=no` give the STRING, and
+             * `(bool) 'false'` is true: the one typo a person makes when they
+             * mean the opposite would replace every role on the site.
+             */
+            $drapeau = \WP_CLI\Utils\get_flag_value( $assoc_args, 'full', false );
+            $full    = ! in_array(
+                is_string( $drapeau ) ? strtolower( $drapeau ) : $drapeau,
+                array( false, '', '0', 0, 'false', 'no', 'off' ),
+                true
+            );
 
             $snapshot = ubac_role_backup_load( $file );
 
