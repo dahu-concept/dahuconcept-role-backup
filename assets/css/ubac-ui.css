@@ -15,14 +15,14 @@
  * the admin. A stylesheet that leaks into WordPress's own screens is a bug
  * that gets blamed on the plugin for years.
  *
- * THE COLOURS, and why these ones. The accent is teal, the attention colour
- * is orange, and both are bright on purpose: these screens are read quickly,
- * often from a metre away. But bright means light here, and white text on a
- * bright fill fails contrast -- white on the teal is 2.2:1, not legible at an
- * angle, let alone with poor vision. So every bright fill carries very dark
- * text of its own hue family, measured above 4.5:1. The state colours differ
- * in LIGHTNESS as well as hue, so they stay distinguishable without colour
- * vision.
+ * THE COLOURS, and why these ones. The accent is the Dahu-Concept violet,
+ * #6d4cf9, and the attention colour is orange: these screens are read quickly,
+ * often from a metre away. The violet is dark enough to carry white text,
+ * measured at 5.2:1, where dark text on it fails at 3.3:1. The orange and the
+ * state colours are light, so each of those fills carries very dark text of its
+ * own hue family, above 4.5:1. The state colours differ in LIGHTNESS as well
+ * as hue, so they stay distinguishable without colour vision. Green survives
+ * in one place only, the "done" state, where it means success.
  *
  * WHAT IT DOES NOT CONTAIN. No typeface, no page chrome, no opinion about
  * WordPress's own furniture. A plugin screen lives inside an admin it does
@@ -43,12 +43,12 @@
 	--dui-rule: #dfdcd5;
 	--dui-rule-soft: #efede7;
 
-	/* The accent: an action is teal, and nothing else is. */
-	--dui-accent: #2bbdac;
-	--dui-accent-edge: #1fa396;
-	--dui-accent-ink: #052e2a;
-	--dui-accent-wash: #d4f4f0;
-	--dui-accent-deep: #0e7c73;
+	/* The accent: an action is violet, and nothing else is. */
+	--dui-accent: #6d4cf9;
+	--dui-accent-edge: #5a38e6;
+	--dui-accent-ink: #ffffff;
+	--dui-accent-wash: #ece8ff;
+	--dui-accent-deep: #4a2bc4;
 
 	/* Attention: something needs a human. Never used for decoration. */
 	--dui-warn: #ff833b;
@@ -145,7 +145,7 @@
 .ubac-ui .ubac-ui-btn--go:hover,
 .ubac-ui .ubac-ui-btn--go:focus {
 	border-color: var( --dui-accent-deep );
-	background: #25ab9b;
+	background: #5a38e6;
 	color: var( --dui-accent-ink );
 }
 

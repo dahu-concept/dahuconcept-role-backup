@@ -4,7 +4,7 @@ Tags: roles, capabilities, backup, restore, recovery
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.0
+Stable tag: 2.4.1
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -101,6 +101,9 @@ roles option is actually written, which on a normal site is rare.
 2. Comparing a snapshot with the current roles.
 
 == Changelog ==
+
+= 2.4.1 =
+* Changed: the accent colour of the plugin's screens is now violet, #6d4cf9, with white text on it measured at 5.2:1. Green is kept for the success state only.
 
 = 2.4.0 =
 * Added: a full replacement is now refused when it would leave nobody able to open an admin screen. A snapshot with no administrator role, or an administrator that cannot manage options, or one that keeps no role any account still holds, is turned down with a message saying which of the three it is. Replacing every role is the one action this plugin could not rescue anyone from, and the confirmation box did not say so.

@@ -6,19 +6,19 @@
     <stop offset="1" stop-color="#0e1316"/>
   </linearGradient>
   <radialGradient id="iglow" cx="0.22" cy="0.14" r="0.8">
-    <stop offset="0" stop-color="#2bbdac" stop-opacity="0.22"/>
-    <stop offset="1" stop-color="#2bbdac" stop-opacity="0"/>
+    <stop offset="0" stop-color="#8b72ff" stop-opacity="0.22"/>
+    <stop offset="1" stop-color="#8b72ff" stop-opacity="0"/>
   </radialGradient>
 </defs>
 <clipPath id="iclip"><rect width="256" height="256" rx="54"/></clipPath>
 <g clip-path="url(#iclip)">
   <rect width="256" height="256" fill="url(#itile)"/>
   <rect width="256" height="256" fill="url(#iglow)"/>
-  <path d="M0.0 239.8 L56.3 203.0 L102.4 223.7 L163.8 186.9 L209.9 209.9 L256.0 193.8" fill="none" stroke="#2bbdac" stroke-opacity="0.34" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0.0 239.8 L56.3 203.0 L102.4 223.7 L163.8 186.9 L209.9 209.9 L256.0 193.8" fill="none" stroke="#8b72ff" stroke-opacity="0.34" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<rect x="1.5" y="1.5" width="253" height="253" rx="52.5" fill="none" stroke="#0e7c73" stroke-opacity="0.5" stroke-width="3"/>
-<g transform="translate(56 46) scale(1.28)"><g fill="none" stroke="#2bbdac" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="1.5" y="1.5" width="253" height="253" rx="52.5" fill="none" stroke="#5a38e6" stroke-opacity="0.5" stroke-width="3"/>
+<g transform="translate(56 46) scale(1.28)"><g fill="none" stroke="#8b72ff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
 <path d="M56 6 L102 22 L102 60 Q102 92 56 108 Q10 92 10 60 L10 22 Z"/>
 <path d="M74 64 A18 18 0 1 1 56 46"/>
-</g><g fill="none" stroke="#d4f4f0" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"><path d="M47 37 L56 46 L47 55"/></g></g>
+</g><g fill="none" stroke="#e4deff" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"><path d="M47 37 L56 46 L47 55"/></g></g>
 </svg>
