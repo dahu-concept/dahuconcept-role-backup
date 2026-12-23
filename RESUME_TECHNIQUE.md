@@ -324,5 +324,5 @@ code.
 Le vert sarcelle (`#2bbdac` / `#1fa396`) est remplacé par le violet Dahu-Concept `#6d4cf9`
 dans `assets/css/ubac-ui.css`, identique dans les quinze extensions. Le texte posé dessus est
 blanc (5,2:1) ; l'encre sombre d'avant n'y passe plus (3,3:1). Le vert ne reste que pour
-l'état « terminé », où il signifie un succès. Les captures de la fiche montrent encore
-l'ancien vert : à refaire avant de publier cette version.
+l'état « terminé », où il signifie un succès. Les captures de la fiche qui montraient encore
+l'ancien vert ont été refaites le 23 décembre 2026.
