@@ -49,10 +49,9 @@ were about to go.
 
 ## Storage
 
-Under `wp-content/ubac-role-backups/`, not in uploads, which is served by the
-web server and swept up by synchronisation tools. An `.htaccess` and an
-`index.php` are placed there. On a host where `wp-content/` is read-only the
-plugin falls back to the uploads directory rather than failing silently.
+In `uploads/dahuconcept-role-backup/`, inside a directory whose name is drawn at
+random and cannot be guessed, with an `.htaccess` and an `index.php`. The full
+path is shown under Tools > Role snapshots, and a filter moves it elsewhere.
 
 ```php
 add_filter( 'ubac_role_backup_directory', function () {
@@ -73,7 +72,7 @@ wp ubac-role-backup restore <file> [--full]
 
 | | |
 |---|---|
-| WordPress | 6.0 or later |
+| WordPress | 6.2 or later |
 | PHP | 7.4 or later |
 
 ## Uninstalling

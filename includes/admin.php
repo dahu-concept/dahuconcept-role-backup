@@ -369,9 +369,12 @@ function ubac_role_backup_render_overview() {
     echo '</tbody></table></div>';
 
     printf(
-        '<div class="ubac-ui-card"><form method="post" action="%1$s" class="ubac-rb-form">%2$s<input type="hidden" name="action" value="ubac_role_backup_snapshot"><button type="submit" class="ubac-ui-btn ubac-ui-btn--go">%3$s</button></form></div>',
-        esc_url( admin_url( 'admin-post.php' ) ),
-        wp_nonce_field( 'ubac_role_backup_snapshot', '_wpnonce', true, false ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
+        '<div class="ubac-ui-card"><form method="post" action="%1$s" class="ubac-rb-form">',
+        esc_url( admin_url( 'admin-post.php' ) )
+    );
+    wp_nonce_field( 'ubac_role_backup_snapshot' );
+    printf(
+        '<input type="hidden" name="action" value="ubac_role_backup_snapshot"><button type="submit" class="ubac-ui-btn ubac-ui-btn--go">%s</button></form></div>',
         esc_html__( 'Take a snapshot now', 'dahuconcept-role-backup' )
     );
 
@@ -439,7 +442,7 @@ function ubac_role_backup_render_overview() {
             '<tr><td>%1$s</td><td>%2$s</td><td class="ubac-rb-snapshots__num"><strong>%3$d</strong>%4$s</td><td><code>%5$s</code> <span class="ubac-rb-snapshots__size">%6$s</span></td><td class="ubac-rb-snapshots__action"><a href="%7$s">%8$s</a></td></tr>',
             esc_html( wp_date( ubac_role_backup_datetime_format(), $meta['timestamp'] ) ),
             esc_html( isset( $labels[ $meta['type'] ] ) ? $labels[ $meta['type'] ] : $meta['type'] ),
-            $meta['count'], // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
+            (int) $meta['count'],
             $is_best
                 ? ' <span class="ubac-rb-protected">&#9733;</span>'
                 : '',
@@ -581,48 +584,48 @@ function ubac_role_backup_render_preview( $filename ) {
 
     echo '</tbody></table></div>';
 
-    $nonce  = wp_nonce_field( 'ubac_role_backup_restore_' . $snapshot['file'], '_wpnonce', true, false );
-    $action = esc_url( admin_url( 'admin-post.php' ) );
-    $file   = esc_attr( $snapshot['file'] );
-
     // TWO separate forms, rather than a single one carrying a checkbox: with
     // one form, ticking "full replacement" and then clicking the additive
     // button would still send full=1. The most destructive mode must never be
     // reachable through the most innocuous button.
     printf(
-        '<div class="ubac-ui-card"><form method="post" action="%1$s" class="ubac-rb-form--spaced">%2$s
-        <input type="hidden" name="action" value="ubac_role_backup_restore">
-        <input type="hidden" name="fichier" value="%3$s">
-        <p><button type="submit" class="ubac-ui-btn ubac-ui-btn--go"%4$s>%5$s</button></p>
+        '<div class="ubac-ui-card"><form method="post" action="%1$s" class="ubac-rb-form--spaced">',
+        esc_url( admin_url( 'admin-post.php' ) )
+    );
+    wp_nonce_field( 'ubac_role_backup_restore_' . $snapshot['file'] );
+    printf(
+        '<input type="hidden" name="action" value="ubac_role_backup_restore">
+        <input type="hidden" name="fichier" value="%1$s">
+        <p><button type="submit" class="ubac-ui-btn ubac-ui-btn--go"%2$s>%3$s</button></p>
         </form></div>',
-        $action, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
-        $nonce, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
-        $file, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
+        esc_attr( $snapshot['file'] ),
         empty( $diff['manquants'] ) ? ' disabled' : '',
         esc_html__( 'Restore the missing roles (additive)', 'dahuconcept-role-backup' )
     );
 
     $lost = empty( $diff['nouveaux'] ) ? '' : ': ' . implode( ', ', $diff['nouveaux'] );
 
-    // esc_js(), not esc_html(): this string is injected into a JavaScript
+    // Printed below through esc_js(), not esc_html(): this string is injected into a JavaScript
     // string literal inside an HTML attribute. A translation containing an
     // apostrophe — which French, Italian and many others will — would close
     // the literal early and break the button without it.
-    $confirm = esc_js( __( 'Full replacement of the roles. This action cannot be undone without a restore. Confirm?', 'dahuconcept-role-backup' ) );
+    $confirm = __( 'Full replacement of the roles. This action cannot be undone without a restore. Confirm?', 'dahuconcept-role-backup' );
 
     printf(
-        '<div class="ubac-ui-card"><div class="ubac-ui-card__head"><h2 class="ubac-ui-card__title">%4$s</h2></div><form method="post" action="%1$s" class="ubac-rb-form--danger">%2$s
-        <input type="hidden" name="action" value="ubac_role_backup_restore">
-        <input type="hidden" name="fichier" value="%3$s">
-        <input type="hidden" name="full" value="1">
-        <p>%5$s <strong class="ubac-rb-warning">%6$s</strong></p>
-        <p><label><input type="checkbox" onclick="document.getElementById(\'ubac-full\').disabled = !this.checked;"> %7$s</label></p>
-        <p><button type="submit" id="ubac-full" class="ubac-ui-btn" disabled onclick="return confirm(\'%8$s\');">%9$s</button></p>
-        </form></div>',
-        $action, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
-        $nonce, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
-        $file, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
+        '<div class="ubac-ui-card"><div class="ubac-ui-card__head"><h2 class="ubac-ui-card__title">%1$s</h2></div><form method="post" action="%2$s" class="ubac-rb-form--danger">',
         esc_html__( 'Full replacement', 'dahuconcept-role-backup' ),
+        esc_url( admin_url( 'admin-post.php' ) )
+    );
+    wp_nonce_field( 'ubac_role_backup_restore_' . $snapshot['file'] );
+    printf(
+        '<input type="hidden" name="action" value="ubac_role_backup_restore">
+        <input type="hidden" name="fichier" value="%1$s">
+        <input type="hidden" name="full" value="1">
+        <p>%2$s <strong class="ubac-rb-warning">%3$s</strong></p>
+        <p><label><input type="checkbox" onclick="document.getElementById(\'ubac-full\').disabled = !this.checked;"> %4$s</label></p>
+        <p><button type="submit" id="ubac-full" class="ubac-ui-btn" disabled onclick="return confirm(\'%5$s\');">%6$s</button></p>
+        </form></div>',
+        esc_attr( $snapshot['file'] ),
         esc_html__( 'Overwrites the whole set of roles with this snapshot.', 'dahuconcept-role-backup' ),
         esc_html(
             sprintf(
@@ -632,7 +635,7 @@ function ubac_role_backup_render_preview( $filename ) {
             )
         ),
         esc_html__( 'I understand and I confirm.', 'dahuconcept-role-backup' ),
-        $confirm, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped where it is built, just above: esc_url(), esc_attr(), esc_js(), or markup returned by wp_nonce_field( ..., false ); %d for the count.
+        esc_js( $confirm ),
         esc_html__( 'Replace in full', 'dahuconcept-role-backup' )
     );
 }

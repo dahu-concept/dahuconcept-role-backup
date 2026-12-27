@@ -28,79 +28,141 @@ function ubac_role_backup_option_name() {
 /**
  * Snapshot directory.
  *
- * Deliberately under wp-content/ and NOT in uploads/: the uploads directory is
- * served by the web server and swept up by synchronisation tools. A map of
- * roles and capabilities is not a secret, but it has no business sitting in a
- * public directory.
+ * A directory of the plugin's own inside uploads, resolved at runtime, and in
+ * it one directory whose name cannot be guessed. The access rules dropped
+ * beside the snapshots only bind servers that read .htaccess; on nginx the
+ * unguessable name is what keeps a snapshot from being fetched by its URL.
  *
  * @return string Absolute path, no trailing slash.
  */
 function ubac_role_backup_dir() {
 
-    $default = WP_CONTENT_DIR . '/ubac-role-backups';
+    $default = ubac_role_backup_base_dir() . '/' . ubac_role_backup_token();
 
     /**
      * Filters the directory holding the snapshots.
      *
-     * Deliberately under wp-content/ rather than uploads/: the uploads
-     * directory is served by the web server and swept up by synchronisation
-     * tools. A map of roles and capabilities is not a secret, but it has no
-     * business sitting in a public directory.
-     *
-     * Some managed hosts make wp-content/ read-only. When the default cannot
-     * be created, the plugin falls back to the uploads directory rather than
-     * failing silently — a protected snapshot in a less ideal place beats no
-     * snapshot at all. Both locations get an .htaccess and an index.php.
+     * For a site that would rather keep them elsewhere, outside the web root
+     * for instance. The directory returned here is used as it is: nothing
+     * unguessable is added to it.
      *
      * @since 2.0.0
      *
      * @param string $dir Absolute path, no trailing slash.
      */
-    $dir = (string) apply_filters( 'ubac_role_backup_directory', $default );
-
-    if ( $dir !== $default ) {
-        return untrailingslashit( $dir );
-    }
-
-    if ( is_dir( $dir ) || wp_mkdir_p( $dir ) ) {
-        return $dir;
-    }
-
-    $uploads = wp_upload_dir();
-
-    if ( ! empty( $uploads['basedir'] ) && empty( $uploads['error'] ) ) {
-        return untrailingslashit( $uploads['basedir'] ) . '/ubac-role-backups';
-    }
-
-    return $dir;
+    return untrailingslashit( (string) apply_filters( 'ubac_role_backup_directory', $default ) );
 }
 
 /**
- * Creates the directory when needed and drops the two access guards into it.
+ * The plugin's own directory inside uploads.
  *
- * .htaccess covers Apache; index.php covers the case where the server ignores
- * .htaccess (nginx) by at least preventing a directory listing.
+ * @return string Absolute path, no trailing slash.
+ */
+function ubac_role_backup_base_dir() {
+    $uploads = wp_get_upload_dir();
+
+    return untrailingslashit( $uploads['basedir'] ) . '/dahuconcept-role-backup';
+}
+
+/**
+ * Name of the unguessable directory, drawn once and then kept.
+ *
+ * Uninstalling removes the option and keeps the snapshots, so a missing option
+ * does not mean there is nothing on the disk: a directory left by an earlier
+ * installation is taken up again rather than orphaned next to a new one.
+ *
+ * @return string 32 letters and digits.
+ */
+function ubac_role_backup_token() {
+    $token = get_option( 'ubac_role_backup_token' );
+
+    if ( is_string( $token ) && preg_match( '/^[A-Za-z0-9]{32}$/', $token ) ) {
+        return $token;
+    }
+
+    $token = ubac_role_backup_find_token();
+
+    if ( '' === $token ) {
+        $token = wp_generate_password( 32, false, false );
+    }
+
+    update_option( 'ubac_role_backup_token', $token );
+
+    return $token;
+}
+
+/**
+ * Looks for a snapshot directory left by an earlier installation.
+ *
+ * @return string Its name, the most recently written one, or an empty string.
+ */
+function ubac_role_backup_find_token() {
+    $base   = ubac_role_backup_base_dir();
+    $found  = '';
+    $newest = -1;
+
+    if ( ! is_dir( $base ) ) {
+        return $found;
+    }
+
+    foreach ( (array) scandir( $base ) as $entry ) {
+        if ( ! preg_match( '/^[A-Za-z0-9]{32}$/', (string) $entry ) || ! is_dir( $base . '/' . $entry ) ) {
+            continue;
+        }
+
+        $written = (int) filemtime( $base . '/' . $entry );
+
+        if ( $written > $newest ) {
+            $newest = $written;
+            $found  = $entry;
+        }
+    }
+
+    return $found;
+}
+
+/**
+ * Creates the directory when needed and drops the access guards.
+ *
+ * .htaccess covers Apache. index.php prevents a directory listing on a server
+ * that ignores .htaccess, and it goes into the parent as well: a listing there
+ * would print the one name that must not be known.
  *
  * @return bool True when the directory exists and is writable.
  */
 function ubac_role_backup_ensure_dir() {
-    $dir = ubac_role_backup_dir();
+    $dir  = ubac_role_backup_dir();
+    $base = ubac_role_backup_base_dir();
 
     if ( ! is_dir( $dir ) && ! wp_mkdir_p( $dir ) ) {
         return false;
     }
 
+    ubac_role_backup_guard_dir( $dir );
+
+    if ( dirname( $dir ) === $base ) {
+        ubac_role_backup_guard_dir( $base );
+    }
+
+    return is_dir( $dir ) && is_writable( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- checks the plugin's own directory before writing, from cron, where WP_Filesystem is not initialised.
+}
+
+/**
+ * Drops an .htaccess and an index.php into a directory that has none.
+ *
+ * @param string $dir Absolute path, no trailing slash.
+ * @return void
+ */
+function ubac_role_backup_guard_dir( $dir ) {
     $htaccess = $dir . '/.htaccess';
     if ( ! file_exists( $htaccess ) ) {
-        @file_put_contents( $htaccess, "Order deny,allow\nDeny from all\n<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n" );
+        @file_put_contents( $htaccess, "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder deny,allow\nDeny from all\n</IfModule>\n" );
     }
 
     $index = $dir . '/index.php';
     if ( ! file_exists( $index ) ) {
         @file_put_contents( $index, "<?php\n// Silence.\n" );
     }
-
-    return is_dir( $dir ) && is_writable( $dir ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_is_writable -- checks the plugin's own directory before writing, from cron, where WP_Filesystem is not initialised.
 }
 
 /* -------------------------------------------------------------------------

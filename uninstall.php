@@ -51,6 +51,10 @@ function ubac_role_backup_uninstall_site() {
 	wp_clear_scheduled_hook( 'ubac_role_backup_daily' );
 
 	delete_option( 'ubac_role_backup_last' );
+
+	// The snapshots stay, and so does their directory: a later installation
+	// finds it again by looking inside uploads/dahuconcept-role-backup/.
+	delete_option( 'ubac_role_backup_token' );
 }
 
 if ( is_multisite() ) {

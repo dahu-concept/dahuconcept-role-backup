@@ -53,11 +53,10 @@ d'abord, marqué comme sauvetage, en nommant les rôles qui allaient partir.
 
 ## Stockage
 
-Sous `wp-content/ubac-role-backups/`, et non dans les téléversements, qui sont
-servis par le serveur web et ramassés par les outils de synchronisation. Un
-`.htaccess` et un `index.php` y sont posés. Sur un hébergement où
-`wp-content/` est en lecture seule, l'extension se replie sur le dossier des
-téléversements au lieu d'échouer en silence.
+Dans `uploads/dahuconcept-role-backup/`, à l'intérieur d'un dossier au nom tiré
+au hasard, donc impossible à deviner, avec un `.htaccess` et un `index.php`. Le
+chemin complet est affiché dans Outils > Instantanés des rôles, et un filtre
+permet de le placer ailleurs.
 
 ```php
 add_filter( 'ubac_role_backup_directory', function () {
@@ -78,7 +77,7 @@ wp ubac-role-backup restore <fichier> [--full]
 
 | | |
 |---|---|
-| WordPress | 6.0 ou plus |
+| WordPress | 6.2 ou plus |
 | PHP | 7.4 ou plus |
 
 ## Désinstallation

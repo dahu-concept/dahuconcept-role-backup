@@ -326,3 +326,21 @@ dans `assets/css/ubac-ui.css`, identique dans les quinze extensions. Le texte po
 blanc (5,2:1) ; l'encre sombre d'avant n'y passe plus (3,3:1). Le vert ne reste que pour
 l'état « terminé », où il signifie un succès. Les captures de la fiche qui montraient encore
 l'ancien vert ont été refaites le 23 décembre 2026.
+
+
+## Première revue wordpress.org (2.5.0, 27 décembre 2026)
+
+Retour AUTOPREREVIEW du 27 décembre sur la 2.4.0. Ce qui change :
+
+- **Stockage.** Instantanés et journal passent de `wp-content/ubac-role-backups/` à
+  `uploads/dahuconcept-role-backup/<32 caractères aléatoires>/`. Le nom est tiré par
+  `wp_generate_password()` et gardé dans l'option `ubac_role_backup_token`. Sur nginx, où
+  `.htaccess` ne compte pas, c'est ce nom qui protège. Le repli `wp-content` vers `uploads`
+  n'a plus d'objet et disparaît ; les passages plus haut qui le décrivent sont historiques.
+- **Désinstallation.** L'option part, les fichiers restent ; `ubac_role_backup_find_token()`
+  reprend le dossier existant à la réinstallation, sinon les instantanés seraient orphelins.
+- **Pas de migration automatique** depuis l'ancien dossier : l'extension n'a jamais été
+  publiée avec lui. Sur un site où elle est posée à la main, déplacer les `.json`.
+- **Échappement.** Tout est échappé au moment de l'affichage, y compris dans `admin.php` que
+  la revue ne citait pas. Seul reste annoté le SVG de `ubac-welcome.php` (fichier commun).
+- **Traductions.** Le `.mo` sort du dépôt et donc du paquet ; `.po` et `.pot` restent.

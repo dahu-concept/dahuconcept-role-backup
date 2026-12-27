@@ -4,7 +4,7 @@ Tags: roles, capabilities, backup, restore, recovery
 Requires at least: 6.2
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 2.4.1
+Stable tag: 2.5.0
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -44,11 +44,11 @@ safety net would quietly empty itself at exactly the moment it was needed.
 
 = Where snapshots are stored =
 
-Under `wp-content/ubac-role-backups/`, not in the uploads directory, which is
-served by the web server and swept up by synchronisation tools. Both an
-`.htaccess` and an `index.php` are placed there. On a host where `wp-content/`
-is read-only, the plugin falls back to the uploads directory rather than
-failing silently, and the location is filterable.
+In `uploads/dahuconcept-role-backup/`, inside a directory whose name is drawn at
+random on activation and cannot be guessed. An `.htaccess` denying access and an
+`index.php` are placed there as well. The full path is shown under Tools > Role
+snapshots, and the `ubac_role_backup_directory` filter moves it elsewhere,
+outside the web root for instance.
 
 = WP-CLI =
 
@@ -88,7 +88,8 @@ different sites.
 
 They are kept. They are the whole point of the plugin, and uninstalling is often
 a step in reinstalling. The directory is left in place for you to remove
-knowingly; only the plugin's option and its scheduled event are cleaned up.
+knowingly, and a later installation finds it again; only the plugin's options and
+its scheduled event are cleaned up.
 
 = Does it slow the site down? =
 
@@ -101,6 +102,11 @@ roles option is actually written, which on a normal site is rare.
 2. Comparing a snapshot with the current roles.
 
 == Changelog ==
+
+= 2.5.0 =
+* Changed: snapshots and the log now live in the uploads directory, inside a directory with a random name, so they cannot be fetched by URL on a server that ignores .htaccess. Copies taken by an earlier version stay in `wp-content/ubac-role-backups/`: move the `.json` files into the directory shown under Tools > Role snapshots to keep them in the list, then delete the old directory.
+* Changed: everything printed on the plugin's screens is now escaped at the point where it is printed.
+* Changed: the compiled French catalogue no longer travels in the package; translations come from translate.wordpress.org.
 
 = 2.4.1 =
 * Changed: the accent colour of the plugin's screens is now violet, #6d4cf9, with white text on it measured at 5.2:1. Green is kept for the success state only.
@@ -152,6 +158,9 @@ roles option is actually written, which on a normal site is rare.
 * Own screen under Tools, instead of a tab in another plugin's settings.
 
 == Upgrade Notice ==
+
+= 2.5.0 =
+Snapshots move to a directory with an unguessable name inside uploads. Earlier copies are not moved for you: see the changelog.
 
 = 2.4.0 =
 A full replacement that would lock every administrator out is now refused rather than carried out. Nothing else changes, and the additive restore is untouched.
