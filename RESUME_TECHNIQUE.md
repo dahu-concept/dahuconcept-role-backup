@@ -344,3 +344,6 @@ Retour AUTOPREREVIEW du 27 décembre sur la 2.4.0. Ce qui change :
 - **Échappement.** Tout est échappé au moment de l'affichage, y compris dans `admin.php` que
   la revue ne citait pas. Seul reste annoté le SVG de `ubac-welcome.php` (fichier commun).
 - **Traductions.** Le `.mo` sort du dépôt et donc du paquet ; `.po` et `.pot` restent.
+
+**Publication.** Approuvée le 30 décembre 2026, 2.5.0 en ligne le 31 (SVN r3906245, trunk, tags/2.5.0 et
+assets). Première capture refaite : elle montrait l'ancien dossier de stockage.
