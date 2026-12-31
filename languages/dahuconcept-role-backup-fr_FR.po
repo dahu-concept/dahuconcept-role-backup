@@ -269,10 +269,9 @@ msgstr "Refusé : dans %s, le rôle administrateur ne peut pas gérer les option
 msgid "Refused: no account holds a role that %s keeps and that can manage options. A full replacement deletes every role the snapshot does not carry, so this one would leave nobody able to open an admin screen. Give an account a role the snapshot keeps first, or pick another snapshot."
 msgstr "Refusé : aucun compte ne porte un rôle que %s conserve et qui peut gérer les options. Un remplacement complet supprime tout rôle absent de l’instantané, donc celui-ci ne laisserait plus personne capable d’ouvrir un écran d’administration. Donnez d’abord à un compte un rôle que l’instantané conserve, ou choisissez un autre instantané."
 
-#. translators: %s: the directory snapshots are written to. */
-#: includes/restore.php:201
-msgid "Refused: the current roles could not be saved to %s, so a full replacement would not be reversible. Make that directory writable and try again."
-msgstr "Refusé : les rôles actuels n’ont pas pu être enregistrés dans %s, donc un remplacement complet ne serait pas réversible. Rendez ce dossier accessible en écriture et réessayez."
+#: includes/restore.php:233
+msgid "Refused: the current roles could not be saved to the snapshot directory, so a full replacement would not be reversible. Make that directory writable and try again."
+msgstr "Refusé : les rôles actuels n’ont pas pu être enregistrés dans le répertoire des instantanés, donc un remplacement complet ne serait pas réversible. Rendez ce dossier accessible en écriture et réessayez."
 
 #: includes/snapshot.php:157
 msgid "Refusing to write an empty or invalid snapshot."

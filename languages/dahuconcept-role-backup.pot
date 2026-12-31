@@ -270,9 +270,8 @@ msgstr ""
 msgid "Refused: no account holds a role that %s keeps and that can manage options. A full replacement deletes every role the snapshot does not carry, so this one would leave nobody able to open an admin screen. Give an account a role the snapshot keeps first, or pick another snapshot."
 msgstr ""
 
-#. translators: %s: the directory snapshots are written to. */
-#: includes/restore.php:201
-msgid "Refused: the current roles could not be saved to %s, so a full replacement would not be reversible. Make that directory writable and try again."
+#: includes/restore.php:233
+msgid "Refused: the current roles could not be saved to the snapshot directory, so a full replacement would not be reversible. Make that directory writable and try again."
 msgstr ""
 
 #: includes/snapshot.php:157
